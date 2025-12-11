@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amazon — Clone (HTML & CSS only)</title>
+  <style>
+    :root{
+      --prime:#146eb4;
+      --dark:#111;
+      --muted:#666;
+      --card:#fff;
+      --bg:#f3f3f3;
+      --maxw:1200px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--dark);}
+
+    /* Top header */
+    .topbar{background:linear-gradient(180deg,#131921,#232f3e);color:#fff;padding:8px 12px}
+    .topbar .container{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:12px}
+    .logo{display:flex;align-items:center;gap:8px;font-weight:700}
+    .logo .box{background:#febd69;color:#111;padding:6px 8px;border-radius:4px;font-weight:800}
+    
+    /* search */
+    .search{flex:1;display:flex;align-items:center}
+    .search input{flex:1;padding:10px 12px;border-radius:4px 0 0 4px;border:0;outline:none}
+    .search button{padding:10px 14px;border:0;background:var(--prime);color:#fff;border-radius:0 4px 4px 0;cursor:pointer}
+    
+    .account{display:flex;gap:18px;align-items:center}
+    .account a{color:#fff;text-decoration:none;font-size:13px}
+    
+    /* nav */
+    nav.mainnav{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,0.06)}
+    nav .container{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;padding:10px 12px;gap:16px}
+    .nav-links{display:flex;gap:12px;font-size:14px;color:var(--dark)}
+    .nav-links a{color:var(--dark);text-decoration:none;padding:8px 10px;border-radius:6px}
+    .nav-links a:hover{background:#f1f1f1}
+
+    /* hero */
+    .hero{max-width:var(--maxw);margin:18px auto;padding:0 12px;display:flex;gap:18px;align-items:flex-start}
+    .hero .carousel{flex:1;background:linear-gradient(180deg,#ffffff,#f8f8f8);padding:18px;border-radius:6px;min-height:220px;display:flex;align-items:center;justify-content:center}
+    .hero .side{width:260px;display:flex;flex-direction:column;gap:12px}
+    .promo{background:#fff;padding:12px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,0.06)}
+    .promo img{width:100%;display:block;border-radius:4px}
+
+    /* product grid */
+    .grid-wrap{max-width:var(--maxw);margin:18px auto;padding:0 12px}
+    .section-title{font-size:18px;margin:8px 0}
+
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .product{background:#fff;padding:12px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.04);display:flex;flex-direction:column}
+    .product img{width:100%;height:160px;object-fit:contain}
+    .product .title{font-size:14px;margin:8px 0;min-height:42px}
+    .product .price{font-weight:700;margin-top:auto}
+    .badge{display:inline-block;background:#ffe082;color:#663c00;padding:4px 8px;border-radius:12px;font-size:12px;margin-bottom:6px}
+
+    /* deals row */
+    .deals{display:flex;gap:12px;margin:18px 0}
+    .deal{flex:1;background:#fff;padding:12px;border-radius:6px;display:flex;gap:12px;align-items:center}
+    .deal img{width:80px;height:80px;object-fit:cover}
+
+    /* footer */
+    footer{max-width:var(--maxw);margin:20px auto;padding:18px 12px;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:1000px){.products{grid-template-columns:repeat(3,1fr)}.hero{flex-direction:column}.hero .side{width:100%}}
+    @media (max-width:700px){.products{grid-template-columns:repeat(2,1fr)}.topbar .container{flex-wrap:wrap}.search{order:2;width:100%}.account{order:3;width:100%;justify-content:space-between}.logo{order:1}}
+    @media (max-width:420px){.products{grid-template-columns:1fr}.hero .side{display:none}.deal{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="logo">
+        <div class="box">am</div>
+        <div>
+          <div style="font-size:14px">amazon</div>
+          <div style="font-size:11px;color:#cbd5e1">clone</div>
+        </div>
+      </div>
+
+      <div class="search">
+        <input aria-label="Search" placeholder="Search for products, brands and more" />
+        <button>Search</button>
+      </div>
+
+      <div class="account">
+        <a href="#">Hello, Sign in</a>
+        <a href="#">Returns<br/><strong>& Orders</strong></a>
+        <a href="#">Cart</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mainnav">
+    <div class="container">
+      <div class="nav-links">
+        <a href="#">All</a>
+        <a href="#">Today's Deals</a>
+        <a href="#">Customer Service</a>
+        <a href="#">Gift Cards</a>
+        <a href="#">Sell</a>
+      </div>
+      <div style="margin-left:auto;font-size:13px;color:var(--muted);">Deliver to India</div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="carousel">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="hero" style="max-width:100%;height:200px;object-fit:cover;border-radius:6px">
+      </div>
+      <aside class="side">
+        <div class="promo">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="promo">
+        </div>
+        <div class="promo">
+          <img src="https://images.unsplash.com/photo-1512446733611-9099a758e6b5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="promo">
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid-wrap">
+      <h2 class="section-title">Featured products</h2>
+      <div class="products">
+        <!-- Product card (repeatable) -->
+        <div class="product">
+          <span class="badge">Best Seller</span>
+          <img src="https://images.unsplash.com/photo-1513708928676-8de2b0d9a1f6?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="prod">
+          <div class="title">Wireless Bluetooth Headphones with long battery life</div>
+          <div class="price">₹2,499</div>
+        </div>
+
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="prod">
+          <div class="title">Smart Home Speaker with voice assistant</div>
+          <div class="price">₹5,999</div>
+        </div>
+
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="prod">
+          <div class="title">Classic Leather Wallet — slim design</div>
+          <div class="price">₹799</div>
+        </div>
+
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1526178613296-58f3b5d6f8b8?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="prod">
+          <div class="title">Stainless Steel Water Bottle — 1L</div>
+          <div class="price">₹599</div>
+        </div>
+
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="prod">
+          <div class="title">Portable Power Bank — 20,000mAh</div>
+          <div class="price">₹1,299</div>
+        </div>
+
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1526178613296-58f3b5d6f8b8?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="prod">
+          <div class="title">Running Shoes — lightweight and breathable</div>
+          <div class="price">₹2,199</div>
+        </div>
+
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1513708928676-8de2b0d9a1f6?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="prod">
+          <div class="title">Noise Cancelling Earbuds</div>
+          <div class="price">₹3,499</div>
+        </div>
+
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="prod">
+          <div class="title">Insulated Lunch Box — keep food warm</div>
+          <div class="price">₹999</div>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:22px">Deals & Recommendations</h2>
+      <div class="deals">
+        <div class="deal">
+          <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="d">
+          <div>
+            <div style="font-weight:700">Up to 50% off electronics</div>
+            <div style="color:var(--muted);margin-top:6px">Limited time — while stocks last</div>
+          </div>
+        </div>
+        <div class="deal">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="d">
+          <div>
+            <div style="font-weight:700">Home & Kitchen picks</div>
+            <div style="color:var(--muted);margin-top:6px">Top-rated items selected for you</div>
+          </div>
+        </div>
+        <div class="deal">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="d">
+          <div>
+            <div style="font-weight:700">Daily essentials</div>
+            <div style="color:var(--muted);margin-top:6px">Fast delivery across India</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="display:flex;gap:24px;flex-wrap:wrap">
+      <div>© 2025 Amazon Clone</div>
+      <div>Help</div>
+      <div>Privacy</div>
+      <div>Terms</div>
+    </div>
+  </footer>
+</body>
+</html>
